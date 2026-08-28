@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HAN · 个人作品站
 
-## Getting Started
+个人官网源码：介绍、作品与经历、中英切换、留言表单，以及基于 MySQL 的注册登录。
 
-First, run the development server:
+联系：`han001217@163.com`  
+仓库：https://github.com/hanerni-00/han-portfolio-
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 技术栈
+
+TypeScript · Next.js (App Router) · React · Tailwind CSS · mysql2 · jose · bcryptjs
+
+## 本地运行
+
+**Windows（PowerShell）**
+
+```powershell
+npm install
+copy .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**macOS / Linux**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. 在 `.env.local` 填写 MySQL 与 `AUTH_SECRET`
+2. 执行 `scripts/create-login-table.sql` 建表
+3. `npm run dev`，打开 http://localhost:3000
 
-## Learn More
+| 路径 | 说明 |
+|------|------|
+| `/` | 首页 |
+| `/register` | 注册 |
+| `/login` | 登录 |
 
-To learn more about Next.js, take a look at the following resources:
+## 主要目录
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| 路径 | 说明 |
+|------|------|
+| `src/i18n/dictionaries.ts` | 中英文案 |
+| `src/app/api/**/route.ts` | 接口 |
+| `src/lib/db.ts` | MySQL |
+| `src/lib/auth.ts` | 密码与登录态 |
+| `src/lib/http.ts` / `api.ts` | 前端请求 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`.env.local` 含数据库密码，请勿提交。
